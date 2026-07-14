@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import ImageUploader from "../ImageUploader";
 import { slugify } from "@/lib/slugify";
+import { SPORT_OPTIONS } from "@/lib/categories";
 
 type Category = { id: string; name: string };
 
@@ -15,6 +16,7 @@ type PostData = {
   content: string;
   coverImageUrl: string;
   authorName: string;
+  sport: string;
   published: boolean;
   categoryId: string;
 };
@@ -37,6 +39,7 @@ export default function PostForm({
   const [coverImageUrl, setCoverImageUrl] = useState(initialPost?.coverImageUrl || "");
   const [authorName, setAuthorName] = useState(initialPost?.authorName || "");
   const [categoryId, setCategoryId] = useState(initialPost?.categoryId || categories[0]?.id || "");
+  const [sport, setSport] = useState(initialPost?.sport || "");
   const [published, setPublished] = useState(initialPost?.published ?? false);
   const [error, setError] = useState("");
   const [saving, setSaving] = useState(false);
@@ -58,6 +61,7 @@ export default function PostForm({
       content,
       coverImageUrl: coverImageUrl || null,
       authorName: authorName || null,
+      sport: sport || null,
       categoryId,
       published,
     };
@@ -123,6 +127,27 @@ export default function PostForm({
             </option>
           ))}
         </select>
+      </div>
+
+      <div>
+        <label className="block text-sm text-neutral-300 mb-1">Sport (optional)</label>
+        <select
+          value={sport}
+          onChange={(e) => setSport(e.target.value)}
+          className="w-full rounded-md bg-neutral-800 border border-neutral-700 px-3 py-2 text-white text-sm focus:outline-none focus:ring-2 focus:ring-red-600"
+        >
+          <option value="">No sport tag</option>
+          {SPORT_OPTIONS.map((s) => (
+            <option key={s.slug} value={s.slug}>
+              {s.label}
+            </option>
+          ))}
+          <option value="other">Other</option>
+        </select>
+        <p className="text-xs text-neutral-500 mt-1">
+          Powers the Cricket / Rugby / Football dropdown filters under UK School Sports, UK Club
+          Sports, and Sri Lanka Sports.
+        </p>
       </div>
 
       <ImageUploader value={coverImageUrl} onChange={setCoverImageUrl} folder="posts" label="Cover image" />

@@ -2,6 +2,8 @@ import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/db";
 import { z } from "zod";
 
+const SPORT_VALUES = ["cricket", "rugby", "football", "netball", "athletics", "hockey", "basketball", "other"] as const;
+
 const postSchema = z.object({
   title: z.string().min(1),
   slug: z.string().min(1),
@@ -9,6 +11,7 @@ const postSchema = z.object({
   content: z.string().min(1),
   coverImageUrl: z.string().optional().nullable(),
   authorName: z.string().optional().nullable(),
+  sport: z.enum(SPORT_VALUES).optional().nullable(),
   published: z.boolean().optional(),
   categoryId: z.string().min(1),
 });

@@ -22,6 +22,17 @@ enum CategorySlug {
   papare_corner
 }
 
+enum Sport {
+  cricket
+  rugby
+  football
+  netball
+  athletics
+  hockey
+  basketball
+  other
+}
+
 model AdminUser {
   id           String   @id @default(cuid())
   email        String   @unique
@@ -45,6 +56,7 @@ model Post {
   content       String
   coverImageUrl String?
   authorName    String?
+  sport         Sport?
   viewCount     Int      @default(0)
   published     Boolean  @default(false)
   publishedAt   DateTime?

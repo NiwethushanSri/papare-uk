@@ -24,6 +24,7 @@ export default async function EditPostPage({ params }: { params: Promise<{ id: s
           content: post.content,
           coverImageUrl: post.coverImageUrl || "",
           authorName: post.authorName || "",
+          sport: post.sport || "",
           published: post.published,
           categoryId: post.categoryId,
         }}

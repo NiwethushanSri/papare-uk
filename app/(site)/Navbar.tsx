@@ -3,13 +3,15 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { MAIN_NAV_LINKS, UTILITY_NAV_LINKS } from "@/lib/categories";
+import { MAIN_NAV_LINKS, UTILITY_NAV_LINKS, SPORT_OPTIONS } from "@/lib/categories";
 
 export default function Navbar() {
   const router = useRouter();
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [query, setQuery] = useState("");
+  const [openDropdown, setOpenDropdown] = useState<string | null>(null);
+  const [mobileExpanded, setMobileExpanded] = useState<string | null>(null);
 
   function handleSearchSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -48,9 +50,40 @@ export default function Navbar() {
               Home
             </Link>
             {MAIN_NAV_LINKS.map((link) => (
-              <Link key={link.href} href={link.href} className="hover:text-papare-red transition-colors">
-                {link.label}
-              </Link>
+              <div
+                key={link.href}
+                className="relative h-20 flex items-center"
+                onMouseEnter={() => setOpenDropdown(link.href)}
+                onMouseLeave={() => setOpenDropdown(null)}
+              >
+                <Link href={link.href} className="flex items-center gap-1 hover:text-papare-red transition-colors">
+                  {link.label}
+                  <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3">
+                    <path d="M6 9l6 6 6-6" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                </Link>
+
+                {openDropdown === link.href && (
+                  <div className="absolute top-full left-0 bg-white border border-neutral-200 shadow-lg rounded-b-md min-w-[200px] py-2 normal-case font-medium">
+                    <Link
+                      href={link.href}
+                      className="block px-4 py-2 text-sm text-neutral-800 hover:bg-neutral-50 hover:text-papare-red"
+                    >
+                      All {link.label}
+                    </Link>
+                    <div className="border-t border-neutral-100 my-1" />
+                    {SPORT_OPTIONS.map((sport) => (
+                      <Link
+                        key={sport.slug}
+                        href={`${link.href}?sport=${sport.slug}`}
+                        className="block px-4 py-2 text-sm text-neutral-800 hover:bg-neutral-50 hover:text-papare-red"
+                      >
+                        {sport.label}
+                      </Link>
+                    ))}
+                  </div>
+                )}
+              </div>
             ))}
           </nav>
 
@@ -107,7 +140,53 @@ export default function Navbar() {
             >
               Home
             </Link>
-            {[...MAIN_NAV_LINKS, ...UTILITY_NAV_LINKS].map((link) => (
+
+            {MAIN_NAV_LINKS.map((link) => (
+              <div key={link.href}>
+                <div className="flex items-center justify-between">
+                  <Link
+                    href={link.href}
+                    onClick={() => setMenuOpen(false)}
+                    className="text-neutral-800 hover:text-papare-red text-sm font-semibold uppercase py-2 flex-1"
+                  >
+                    {link.label}
+                  </Link>
+                  <button
+                    onClick={() => setMobileExpanded((v) => (v === link.href ? null : link.href))}
+                    aria-label={`Toggle ${link.label} sports`}
+                    className="p-2 text-neutral-500"
+                  >
+                    <svg
+                      width="14"
+                      height="14"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      className={mobileExpanded === link.href ? "rotate-180 transition-transform" : "transition-transform"}
+                    >
+                      <path d="M6 9l6 6 6-6" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                  </button>
+                </div>
+                {mobileExpanded === link.href && (
+                  <div className="pl-4 pb-2 flex flex-col gap-1">
+                    {SPORT_OPTIONS.map((sport) => (
+                      <Link
+                        key={sport.slug}
+                        href={`${link.href}?sport=${sport.slug}`}
+                        onClick={() => setMenuOpen(false)}
+                        className="text-neutral-600 hover:text-papare-red text-sm py-1.5"
+                      >
+                        {sport.label}
+                      </Link>
+                    ))}
+                  </div>
+                )}
+              </div>
+            ))}
+
+            {UTILITY_NAV_LINKS.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
