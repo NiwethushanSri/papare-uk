@@ -37,10 +37,8 @@ export default function AdminLoginPage() {
     <div className="min-h-screen flex items-center justify-center bg-neutral-950 px-4">
       <div className="w-full max-w-sm">
         <div className="text-center mb-8">
-          <div className="inline-block bg-white rounded-xl p-3">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/logo.png" alt="Papare UK Sports Hub" className="h-20 w-auto object-contain mx-auto" />
-          </div>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/logo.png" alt="Papare UK Sports Hub" className="h-24 w-auto object-contain mx-auto" />
           <p className="text-neutral-400 text-sm mt-3">Admin sign in</p>
         </div>
         <form
