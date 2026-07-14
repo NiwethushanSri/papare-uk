@@ -39,10 +39,10 @@ export default function Navbar() {
       </div>
 
       <div className="bg-white border-b border-neutral-200">
-        <div className="max-w-6xl mx-auto px-4 flex items-center justify-between h-20 gap-4">
+        <div className="max-w-6xl mx-auto px-4 flex items-center justify-between h-28 gap-4">
           <Link href="/" className="flex items-center shrink-0">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/logo.png" alt="Papare UK Sports Hub" className="h-16 w-auto object-contain" />
+            <img src="/logo.png" alt="Papare UK Sports Hub" className="h-24 w-auto object-contain" />
           </Link>
 
           <nav className="hidden lg:flex items-center gap-6 text-sm font-semibold uppercase tracking-wide text-neutral-800">
@@ -52,7 +52,7 @@ export default function Navbar() {
             {MAIN_NAV_LINKS.map((link) => (
               <div
                 key={link.href}
-                className="relative h-20 flex items-center"
+                className="relative h-28 flex items-center"
                 onMouseEnter={() => setOpenDropdown(link.href)}
                 onMouseLeave={() => setOpenDropdown(null)}
               >
