@@ -37,12 +37,10 @@ export default function Navbar() {
       </div>
 
       <div className="bg-white border-b border-neutral-200">
-        <div className="max-w-6xl mx-auto px-4 flex items-center justify-between h-16 gap-4">
-          <Link href="/" className="flex items-center gap-2 shrink-0">
-            <span className="bg-papare-red text-white font-extrabold text-lg px-3 py-1.5 rounded-md">
-              Papare
-            </span>
-            <span className="font-extrabold text-lg text-neutral-900">UK</span>
+        <div className="max-w-6xl mx-auto px-4 flex items-center justify-between h-20 gap-4">
+          <Link href="/" className="flex items-center shrink-0">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/logo.png" alt="Papare UK Sports Hub" className="h-16 w-auto object-contain" />
           </Link>
 
           <nav className="hidden lg:flex items-center gap-6 text-sm font-semibold uppercase tracking-wide text-neutral-800">

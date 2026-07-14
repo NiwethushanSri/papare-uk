@@ -25,11 +25,9 @@ export default function Footer() {
     <footer className="bg-neutral-950 text-neutral-400 mt-auto">
       <div className="max-w-6xl mx-auto px-4 py-12 grid grid-cols-2 sm:grid-cols-4 gap-8">
         <div className="col-span-2">
-          <Link href="/" className="inline-flex items-center gap-2">
-            <span className="bg-papare-red text-white font-extrabold text-lg px-3 py-1.5 rounded-md">
-              Papare
-            </span>
-            <span className="font-extrabold text-lg text-white">UK</span>
+          <Link href="/" className="inline-block bg-white rounded-lg p-2">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/logo.png" alt="Papare UK Sports Hub" className="h-14 w-auto object-contain" />
           </Link>
           <p className="text-sm mt-3 max-w-xs text-neutral-500">
             A hub for UK school &amp; club sports, Sri Lanka domestic sports, diaspora community
