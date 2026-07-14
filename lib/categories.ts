@@ -13,12 +13,19 @@ export function dbSlugFromUrl(urlSlug: string) {
   return entry?.[0];
 }
 
-export const NAV_LINKS = [
+// "Sport section" style tabs — mirrors a sports site's main nav (Cricket / Rugby / Football...)
+export const MAIN_NAV_LINKS = [
   { href: "/category/uk-school-sports", label: "UK School Sports" },
   { href: "/category/uk-club-sports", label: "UK Club Sports" },
   { href: "/category/sri-lanka-sports", label: "Sri Lanka Sports" },
+];
+
+// Content-type sections — mirrors a sports site's utility bar (Live / Videos / Photos / Stats...)
+export const UTILITY_NAV_LINKS = [
   { href: "/photography", label: "Photography" },
   { href: "/category/videos", label: "Videos" },
   { href: "/category/community-events", label: "Community Events" },
   { href: "/category/papare-corner", label: "Papare Corner" },
 ];
+
+export const NAV_LINKS = [...MAIN_NAV_LINKS, ...UTILITY_NAV_LINKS];

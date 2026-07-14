@@ -8,13 +8,14 @@ export default function PostCard({
     title: string;
     excerpt: string | null;
     coverImageUrl: string | null;
+    authorName?: string | null;
     publishedAt: Date | null;
     category: { name: string };
   };
 }) {
   return (
     <Link href={`/post/${post.slug}`} className="group block">
-      <div className="aspect-video rounded-lg overflow-hidden bg-neutral-200">
+      <div className="relative aspect-video rounded-lg overflow-hidden bg-neutral-200">
         {post.coverImageUrl ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img
@@ -27,24 +28,28 @@ export default function PostCard({
             Papare UK
           </div>
         )}
-      </div>
-      <div className="mt-3">
-        <span className="text-xs font-semibold uppercase tracking-wide text-papare-red">
+        <span className="absolute bottom-0 left-0 bg-neutral-950/85 text-white text-[11px] font-bold uppercase tracking-wide px-2 py-1">
           {post.category.name}
         </span>
-        <h3 className="font-bold text-neutral-900 mt-1 leading-snug group-hover:text-papare-red transition-colors">
+      </div>
+      <div className="mt-3">
+        <h3 className="font-bold text-neutral-900 leading-snug group-hover:text-papare-red transition-colors">
           {post.title}
         </h3>
         {post.excerpt && <p className="text-sm text-neutral-500 mt-1 line-clamp-2">{post.excerpt}</p>}
-        {post.publishedAt && (
-          <p className="text-xs text-neutral-400 mt-2">
-            {new Date(post.publishedAt).toLocaleDateString("en-GB", {
-              day: "numeric",
-              month: "short",
-              year: "numeric",
-            })}
-          </p>
-        )}
+        <div className="flex items-center gap-2 text-xs text-neutral-400 mt-2">
+          {post.authorName && <span>{post.authorName}</span>}
+          {post.authorName && post.publishedAt && <span>·</span>}
+          {post.publishedAt && (
+            <span>
+              {new Date(post.publishedAt).toLocaleDateString("en-GB", {
+                day: "numeric",
+                month: "short",
+                year: "numeric",
+              })}
+            </span>
+          )}
+        </div>
       </div>
     </Link>
   );

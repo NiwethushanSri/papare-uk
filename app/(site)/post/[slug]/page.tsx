@@ -13,6 +13,8 @@ export default async function PostDetailPage({ params }: { params: Promise<{ slu
 
   if (!post || !post.published) notFound();
 
+  await prisma.post.update({ where: { id: post.id }, data: { viewCount: { increment: 1 } } });
+
   const categoryHref = `/category/${CATEGORY_URL_SLUGS[post.category.slug]}`;
 
   return (
