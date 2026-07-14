@@ -20,6 +20,9 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
             <Link href="/admin/galleries" className="text-neutral-300 hover:text-white">
               Galleries
             </Link>
+            <Link href="/admin/settings" className="text-neutral-300 hover:text-white">
+              Settings
+            </Link>
             <Link href="/" className="text-neutral-300 hover:text-white">
               View site
             </Link>
