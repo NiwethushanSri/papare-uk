@@ -1,9 +1,10 @@
 import Link from "next/link";
 import { prisma } from "@/lib/db";
 import PostCard from "./PostCard";
+import FixtureTicker from "./FixtureTicker";
 
 export default async function HomePage() {
-  const [heroPosts, latestPosts, mostRead, latestGalleries] = await Promise.all([
+  const [heroPosts, latestPosts, mostRead, latestGalleries, upcomingFixtures, recentResults] = await Promise.all([
     prisma.post.findMany({
       where: { published: true },
       orderBy: { publishedAt: "desc" },
@@ -28,12 +29,25 @@ export default async function HomePage() {
       take: 4,
       include: { images: { take: 1 } },
     }),
+    prisma.fixture.findMany({
+      where: { published: true, status: { in: ["upcoming", "live"] } },
+      orderBy: { matchDate: "asc" },
+      take: 5,
+    }),
+    prisma.fixture.findMany({
+      where: { published: true, status: "full_time" },
+      orderBy: { matchDate: "desc" },
+      take: 5,
+    }),
   ]);
+
+  const fixtures = [...upcomingFixtures, ...recentResults];
 
   const [hero, ...sideStories] = heroPosts;
 
   return (
     <div>
+      <FixtureTicker fixtures={fixtures} />
       {!hero ? (
         <div className="max-w-6xl mx-auto px-4 py-20 text-center">
           <p className="text-neutral-500">

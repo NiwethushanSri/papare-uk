@@ -89,3 +89,25 @@ model GalleryImage {
   galleryId           String
   createdAt           DateTime @default(now())
 }
+
+enum FixtureStatus {
+  upcoming
+  live
+  full_time
+}
+
+model Fixture {
+  id          String        @id @default(cuid())
+  sport       Sport
+  competition String?
+  teamAName   String
+  teamBName   String
+  teamAScore  Int?
+  teamBScore  Int?
+  status      FixtureStatus @default(upcoming)
+  matchDate   DateTime
+  venue       String?
+  published   Boolean       @default(true)
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+}

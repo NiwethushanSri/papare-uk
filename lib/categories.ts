@@ -23,6 +23,7 @@ export const MAIN_NAV_LINKS = [
 
 // Content-type sections — mirrors a sports site's utility bar (Live / Videos / Photos / Stats...)
 export const UTILITY_NAV_LINKS = [
+  { href: "/fixtures", label: "Fixtures" },
   { href: "/photography", label: "Photography" },
   { href: "/category/videos", label: "Videos" },
   { href: "/category/community-events", label: "Community Events" },
