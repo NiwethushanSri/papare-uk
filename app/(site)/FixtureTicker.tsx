@@ -57,7 +57,10 @@ export default function FixtureTicker({ fixtures }: { fixtures: FixtureData[] })
             </svg>
           </button>
 
-          <div ref={scrollerRef} className="flex gap-3 overflow-x-auto pb-1 -mx-4 px-4 snap-x scroll-smooth">
+          <div
+            ref={scrollerRef}
+            className="no-scrollbar flex gap-3 overflow-x-auto -mx-4 px-4 snap-x scroll-smooth"
+          >
             {fixtures.map((fixture) => (
               <div key={fixture.id} className="snap-start shrink-0 w-56 bg-white rounded-md p-3 shadow-sm">
                 <div className="flex items-center justify-between mb-2">
