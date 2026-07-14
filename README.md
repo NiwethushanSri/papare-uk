@@ -1,36 +1,53 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Papare UK
 
-## Getting Started
+Sports Hub — school & club sports coverage, Sri Lanka domestic sports, UK diaspora community events, and original sports photography.
 
-First, run the development server:
+One Next.js app: the public site plus a password-protected admin panel at `/admin`. Content published in the admin panel appears on the public site immediately (same database, no separate deploy).
+
+## Stack
+
+- Next.js (App Router, TypeScript, Tailwind)
+- PostgreSQL + Prisma
+- Cloudinary for image uploads
+- JWT session cookie for admin auth (no third-party auth provider)
+
+## Setup
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run db:seed   # creates categories + a default admin user
+npm run dev        # http://localhost:3002
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Default admin login (change after first sign-in): `admin@papareuk.com` / `ChangeMe123!`
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Cloudinary
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Image uploads (post cover images, gallery photos) go through Cloudinary. Create a free account at [cloudinary.com](https://cloudinary.com) and fill in `.env`:
 
-## Learn More
+```
+CLOUDINARY_CLOUD_NAME=
+CLOUDINARY_API_KEY=
+CLOUDINARY_API_SECRET=
+```
 
-To learn more about Next.js, take a look at the following resources:
+Until these are set, image uploads in the admin panel will fail — everything else works without them.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Structure
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- `app/(site)/` — public pages: home feed, category pages, post detail, photography gallery search + detail
+- `app/admin/` — admin panel: login, dashboard, posts CRUD, galleries CRUD
+- `app/api/admin/` — admin-only API routes (protected by `proxy.ts`)
+- `prisma/schema.prisma` — `Post` (articles) and `Gallery`/`GalleryImage` (searchable photo galleries by school/team/date) models
+- `proxy.ts` — Next.js 16 middleware equivalent; gates `/admin/*` and `/api/admin/*` behind the session cookie
 
-## Deploy on Vercel
+## Content pillars (categories)
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+UK School Sports, UK Club Sports, Sri Lanka Sports, Photography, Videos, Community Events, Papare Corner — seeded in `prisma/seed.ts`.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Not built yet (MVP scope cuts)
+
+- Multi-language toggle (English/Sinhala/Tamil)
+- Photo sales/prints, sponsored content, banner ads
+- Video hosting (videos category is a postable section, not an upload/embed pipeline)
+- Multiple admin roles/photographer accreditation — one shared admin login for now

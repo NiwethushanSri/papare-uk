@@ -1,0 +1,78 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum CategorySlug {
+  uk_school_sports
+  uk_club_sports
+  sri_lanka_sports
+  photography
+  videos
+  community_events
+  papare_corner
+}
+
+model AdminUser {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  passwordHash String
+  name         String
+  createdAt    DateTime @default(now())
+}
+
+model Category {
+  id    String       @id @default(cuid())
+  slug  CategorySlug @unique
+  name  String
+  posts Post[]
+}
+
+model Post {
+  id            String   @id @default(cuid())
+  title         String
+  slug          String   @unique
+  excerpt       String?
+  content       String
+  coverImageUrl String?
+  authorName    String?
+  published     Boolean  @default(false)
+  publishedAt   DateTime?
+  category      Category @relation(fields: [categoryId], references: [id])
+  categoryId    String
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+model Gallery {
+  id            String        @id @default(cuid())
+  title         String
+  slug          String        @unique
+  school        String?
+  team          String?
+  eventDate     DateTime?
+  coverImageUrl String?
+  published     Boolean       @default(false)
+  images        GalleryImage[]
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+}
+
+model GalleryImage {
+  id                  String  @id @default(cuid())
+  imageUrl            String
+  caption             String?
+  photographerCredit  String?
+  gallery             Gallery @relation(fields: [galleryId], references: [id], onDelete: Cascade)
+  galleryId           String
+  createdAt           DateTime @default(now())
+}
